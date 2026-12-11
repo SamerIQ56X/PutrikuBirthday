@@ -206,7 +206,7 @@
       label = giftState === 'opened' ? data.next : game.phase === 'ribbon' ? 'Buka pita' : 'Angkat tutup';
       tap = giftState === 'opened' ? 'Ketuk untuk lanjut' : game.phase === 'ribbon' ? 'Geser pita ke kanan' : 'Angkat tutupnya';
     }
-    if(current===cakeIndex){label=cakeGame.phase==='candles'?'Padamkan lilinnya':'Cicipi kuenya';tap=cakeGame.phase==='candles'?'Ketuk setiap api lilin':'Ketuk potongan kuenya';}
+    if(current===cakeIndex){label=cakeGame.phase==='candles'?'Padamkan lilinnya':cakeGame.phase==='slice'?'Cicipi kuenya':data.next;tap=cakeGame.phase==='candles'?'Ketuk setiap api lilin':cakeGame.phase==='slice'?'Ketuk potongan kuenya':'Ketuk untuk lanjut';}
     if (atEnd) {tap='';label='Selesai';}
     document.querySelector('#next-label').textContent = busy ? 'Sebentar…' : label;
     document.querySelector('#tap-label').textContent = busy ? 'Sebentar…' : tap;
