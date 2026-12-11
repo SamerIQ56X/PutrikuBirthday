@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" dir="ltr">
+<html lang="id" dir="ltr" class="is-loading">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,21 +7,27 @@
   <meta name="description" content="Kenangan Samer dan Putri, dari perkenalan pertama hingga hari ulang tahunmu.">
   <title>Ulang Tahun Putri — Dari Samer</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="startup.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="interactive.css">
-  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="motion.css?v=putri-expressions-7">
   <link rel="stylesheet" href="scenes.css">
   <link rel="stylesheet" href="immersive.css">
   <link rel="stylesheet" href="birthday.css">
   <link rel="stylesheet" href="indonesia.css">
-  <script src="music.js" defer></script>
-  <script src="story.js" defer></script>
-  <script src="birth-sequence.js" defer></script>
-  <script src="motion.js" defer></script>
+  <link rel="stylesheet" href="lyrics.css?v=ready-record-10">
+  <link rel="stylesheet" href="ending.css?v=ready-record-10">
+  <script src="music.js?v=ready-record-10" defer></script>
+  <script src="story.js?v=ready-record-10" defer></script>
+  <script src="birth-sequence.js?v=held-curtains-2" defer></script>
+  <script src="motion.js?v=putri-expressions-7" defer></script>
   <script src="gift-game.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=ready-record-10" defer></script>
+  <script src="lyrics.js?v=ready-record-10" defer></script>
+  <script src="startup.js" defer></script>
 </head>
 <body>
+  <div class="story-loader" id="story-loader"><span>Untuk Putri.</span><p role="status">Menyiapkan cerita untukmu…</p><progress value="0" max="1" aria-label="Memuat cerita"></progress><button type="button" hidden>Coba lagi</button></div>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <symbol id="i-heart" viewBox="0 0 32 32"><path d="M16 27S3 19 3 10a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 9-13 17-13 17Z"/></symbol>
     <symbol id="i-headphones" viewBox="0 0 32 32"><path d="M5 18v-4a11 11 0 0 1 22 0v4M5 15H3v10h6V15H5Zm22 0h2v10h-6V15h4ZM26 26c0 3-4 3-8 3"/></symbol>
@@ -43,7 +49,7 @@
     <symbol id="i-cake" viewBox="0 0 32 32"><path d="M4 14h24v14H4V14Zm0 5c4 5 8-5 12 0s8-5 12 0M16 7v7M3 29h26"/><path class="cake-flame" d="M16 7c-5-3 0-7 0-7s5 4 0 7Z"/></symbol>
     <symbol id="i-image" viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="24" rx="2"/><circle cx="11" cy="12" r="3"/><path d="m4 25 8-8 5 5 5-9 7 12"/></symbol>
   </defs></svg>
-  <div class="app-shell">
+  <div class="app-shell" inert>
     <header class="site-header">
       <a class="brand" href="#" aria-label="Cerita kita, kembali ke awal"><span class="brand-mark" aria-hidden="true">✳</span><span>Cerita kita<span class="brand-dot">.</span></span><small>2026</small></a>
       <span class="header-names" lang="en" dir="ltr">SAMER & PUTRI</span>

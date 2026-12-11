@@ -6,7 +6,7 @@
       this.layer=document.createElement('div'); this.layer.className='motion-fx-layer';
       this.layer.setAttribute('aria-hidden','true'); stage.append(this.layer);
       this.birthSequence=new window.BirthSequence(stage,preference);
-      this.sequences={cover:['dedication','samer-note'],voice:['date','room','join-room','mutual-follow'],beginning:['first-account','remove-follow','correct-account'],together:['date','distance','reconnect'],work:['date','notifications','care'],keepsake:['photos','approach','merge'],birth:['date','little-princess','year-journey','portrait-reveal'],birthday:['date','candle','wish'],gift:['gift-game'],letter:['card','promise'],wishes:['care','listen','health'],finale:['portraits','forever']};
+      this.sequences={cover:['dedication','samer-note'],voice:['date','room','join-room','mutual-follow'],beginning:['first-account','remove-follow','correct-account'],together:['date','distance','reconnect'],work:['date','notifications','care'],keepsake:['photos','approach','merge'],birth:['date','little-princess','year-journey','portrait-reveal'],birthday:['date','candle','wish'],gift:['gift-game'],letter:['card','promise'],wishes:['care','listen','health'],finale:['portraits','forever','song-dedication','lyrics']};
     }
     svg(name) { return `<svg class="ui-icon" aria-hidden="true"><use href="#i-${name}"/></svg>`; }
     reset() {
@@ -42,12 +42,22 @@
     }
     incoming(node,variant) {
       node.classList.remove('reveal-in','type-animate');if(this.preference.matches)return;
+      const chapter=node.closest('.scene');
+      if(chapter?.classList.contains('scene-letter')) {
+        this.animate(node,[{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0)'}],750,260);return;
+      }
+      if(chapter?.classList.contains('scene-wishes')) {
+        this.animate(node,[{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],500,220);return;
+      }
+      if(chapter?.classList.contains('scene-finale')) {
+        this.animate(node,[{opacity:0},{opacity:1}],850,220);return;
+      }
       void node.offsetWidth;node.classList.add('type-animate');
       const frames=[
-        [{opacity:0},{opacity:1}],
-        [{opacity:0,clipPath:'inset(0 0 100% 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],
-        [{opacity:0},{opacity:1}]
-      ];this.animate(node,frames[variant%3],420,120);
+        [{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],
+        [{opacity:0,translate:'22px 0',clipPath:'inset(0 0 100% 0)'},{opacity:1,translate:'0 0',clipPath:'inset(0 0 0 0)'}],
+        [{opacity:0,translate:'-22px 12px'},{opacity:1,translate:'0 0'}]
+      ];this.animate(node,frames[variant%3],650,160);
       const slot=node.parentElement;slot.classList.remove('copy-changed');void slot.offsetWidth;slot.classList.add('copy-changed');
     }
     actor(scene,name,options={}) {
@@ -67,12 +77,13 @@
       const move=(selector,frames,ms=900,delay=0)=>this.animate(scene.querySelector(selector),frames,ms,delay);
       if(data.id==='together')scene.querySelector('.together-heart').innerHTML=this.svg(beat===1?'unlink':'heart');
       if(data.id==='wishes')scene.querySelector('.wish-symbol').innerHTML=this.svg(['heart','chat','leaf'][beat]);
-      if(data.id==='birth'&&beat===2&&(intro||this.preference.matches)){this.birthSequence.hold();return 0;}
+      if(data.id==='birth'&&beat===2&&(intro||this.preference.matches)){this.birthSequence.hold();if(this.preference.matches)this.birthSequence.ready();return 0;}
       if(this.preference.matches)return 0;
       if(data.date&&beat===0){move('.gate-digits',[{opacity:0,translate:'0 28px'},{opacity:1,translate:'0 0'}],900);return this.lastDuration;}
-      if(intro) {
-        move('.chapter-heading',[{opacity:0},{opacity:1}],650,80);
-        move('.visual-stage',[{opacity:0},{opacity:1}],850,100);
+      if(intro&&!['letter','wishes','finale'].includes(data.id)) {
+        const direction=Number(scene.dataset.scene)%2?1:-1;
+        move('.chapter-heading',[{opacity:0,translate:'0 25px'},{opacity:1,translate:'0 0'}],750,80);
+        move('.visual-stage',[{opacity:0,translate:`${direction*38}px 20px`,scale:.94},{opacity:1,translate:'0 0',scale:1}],1000,100);
       }
       switch(data.id){
         case 'cover':
@@ -102,8 +113,8 @@
           if(beat===2){photos.forEach((p,i)=>this.animate(p,[{translate:`${i?38:-38}px 0`,opacity:.5},{translate:'0 0',opacity:1}],1200));move('.together-heart',[{scale:0,clipPath:'inset(0 0 100% 0)'},{scale:1,clipPath:'inset(0)'}],1300);}
           break;
         case 'work':
-          if(beat===1){for(let i=0;i<3;i++)this.actor(scene,'bell',{x:.15+i*.18,y:.14+i*.09,delay:i*140,duration:1200});}
-          if(beat===2){this.actor(scene,'clock',{x:.1,y:.12,duration:1600});this.actor(scene,'moon',{x:.75,y:.36,delay:250});move('.work-photo .portrait-heart',[{scale:0,opacity:0},{scale:1,opacity:1}],1200,150);}
+          if(beat===1){move('.work-photo',[{translate:'-25px 14px',rotate:'-8deg',opacity:.45},{translate:'0 0',rotate:'0deg',opacity:1}],1100);for(let i=0;i<3;i++)this.actor(scene,'bell',{x:.15+i*.18,y:.14+i*.09,delay:i*140,duration:1200});}
+          if(beat===2){move('.work-halo',[{clipPath:'inset(100% 0 0 0)',opacity:.2},{clipPath:'inset(0)',opacity:1}],1150);this.actor(scene,'clock',{x:.1,y:.12,duration:1600});this.actor(scene,'moon',{x:.75,y:.36,delay:250});move('.work-photo .portrait-heart',[{scale:0,opacity:0},{scale:1,opacity:1}],1200,150);}
           break;
         case 'keepsake':
           if(beat===0)move('.merge-adults',[{opacity:0,translate:'0 30px'},{opacity:1,translate:'0 0'}],900);
@@ -114,19 +125,22 @@
           if(beat===3){if(!intro)return this.birthSequence.reveal();move('.grown-putri',[{opacity:0,scale:.85},{opacity:1,scale:1}],1100);}
           break;
         case 'birthday':
-          if(beat===1)this.actor(scene,'cake',{x:.1,y:.55,duration:1800});
+          if(beat===1){move('.birthday-photo',[{translate:'0 34px',rotate:'-6deg',opacity:.3},{translate:'0 0',rotate:'0deg',opacity:1}],1200);this.actor(scene,'cake',{x:.1,y:.55,duration:1800});}
           if(beat===2){move('.birthday-photo .portrait-heart',[{translate:'-50% -55px',scale:2,opacity:0},{translate:'-50% 0',scale:1,opacity:1}],1300);move('.birthday-spark',[{rotate:'-90deg',scale:.3},{rotate:'0deg',scale:1}],1400);}
           break;
         case 'letter':
-          if(beat===0)move('.promise-card',[{translate:'0 30px',rotate:'-4deg',opacity:0},{translate:'0 0',rotate:'0deg',opacity:1}],1200);
-          if(beat===1)move('.promise-heart',[{scale:1.8,opacity:0},{scale:.9,opacity:1,offset:.65},{scale:1,opacity:1}],900);
+          if(beat===0){move('.envelope-back',[{clipPath:'inset(0 50% 0 50%)',opacity:0},{clipPath:'inset(0)',opacity:1}],750);move('.envelope-front',[{clipPath:'inset(0 50% 0 50%)',opacity:0},{clipPath:'inset(0)',opacity:1}],850);move('.envelope-seal',[{scale:1.7,opacity:0},{scale:.9,opacity:1,offset:.7},{scale:1,opacity:1}],650,420);}
+          if(beat===1)move('.promise-signature',[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],850,500);
           break;
         case 'wishes':
-          move('.wish-symbol',beat===0?[{clipPath:'inset(100% 0 0 0)',scale:.45,opacity:0},{clipPath:'inset(0)',scale:1,opacity:1}]:beat===1?[{transform:'perspective(500px) rotateY(110deg) translateX(40px)',opacity:0},{transform:'perspective(500px) rotateY(0deg)',opacity:1}]:[{rotate:'-80deg',translate:'0 70px',scale:.5,opacity:0},{rotate:'0deg',translate:'0 0',scale:1,opacity:1}],1350);
+          move('.wish-number',[{clipPath:'inset(0 0 100% 0)',opacity:0},{clipPath:'inset(0)',opacity:1}],500,180);
+          if(beat===0&&intro)move('.wish-deck',[{transform:'perspective(900px) rotateY(-35deg) rotate(-8deg)',opacity:0},{transform:'none',opacity:1}],950);
+          move(`[data-card="${beat}"] .wish-card-photo`,[{clipPath:'inset(100% 0 0 0)',opacity:0},{clipPath:'inset(0)',opacity:1}],750,200);
           break;
         case 'finale':
-          if(beat===0)photos.slice(0,2).forEach((p,i)=>this.animate(p,[{translate:`${i?30:-30}px 0`,opacity:0},{translate:'0 0',opacity:1}],1100));
-          if(beat===1){move('.finale-duo',[{scale:.85,translate:'0 25px'},{scale:1,translate:'0 0'}],1400);move('.forever-mark',[{clipPath:'inset(0 100% 0 0)',opacity:0},{clipPath:'inset(0)',opacity:1}],1400);}
+          if(beat===0){photos.slice(0,2).forEach((p,i)=>this.animate(p,[{clipPath:i?'inset(0 100% 0 0)':'inset(0 0 0 100%)',opacity:.2},{clipPath:'inset(0)',opacity:1}],1050,i*180));move('.finale-signature',[{clipPath:'inset(0 50% 0 50%)',opacity:0},{clipPath:'inset(0)',opacity:1}],850,400);}
+          if(beat===1){move('.finale-connection path',[{strokeDashoffset:1},{strokeDashoffset:0}],1400);move('.forever-mark',[{clipPath:'inset(0 100% 0 0)',opacity:0},{clipPath:'inset(0)',opacity:1}],1000,300);}
+          if(beat===2){move('.song-invitation',[{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0)'}],850);move('.song-invitation-record',[{translate:'-65px 0',opacity:0},{translate:'0 0',opacity:1}],1100,100);move('.song-invitation h2',[{clipPath:'inset(0 100% 0 0)',opacity:0},{clipPath:'inset(0)',opacity:1}],800,350);move('.song-invitation-message',[{opacity:0},{opacity:1}],650,500);}
           break;
       }
       const minimum=data.id==='keepsake'&&beat===2?1750:data.id==='keepsake'&&beat===1?1500:data.id==='voice'&&beat===3?1650:data.date&&beat===1?1100:intro?950:900;

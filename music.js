@@ -5,7 +5,7 @@
     constructor() {
       this.audio=document.createElement('audio');
       this.audio.id='background-music';this.audio.src='assets/MUSIC.mp3';
-      this.audio.preload='metadata';this.audio.loop=true;this.audio.hidden=true;
+      this.audio.preload='none';this.audio.loop=true;this.audio.hidden=true;
       this.audio.volume=0;this.audio.setAttribute('aria-label','Musik untuk Putri');
       this.audio.dataset.state='paused';document.body.append(this.audio);
       this.playing=false;this.frame=0;this.pauseTimer=0;this.token=0;

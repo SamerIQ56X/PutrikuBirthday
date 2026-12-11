@@ -1,0 +1,49 @@
+/* Each ending chapter uses a different physical action. */
+.scene-letter .promise-visual{perspective:1000px;isolation:isolate}
+.envelope-back,.envelope-front,.envelope-flap{position:absolute;left:5%;right:5%;height:46%;top:37%;border-radius:8px;border:1px solid #a17791;background:#c49eb7}
+.envelope-back{z-index:0;box-shadow:0 12px 28px #70415724}
+.envelope-front{z-index:3;background:linear-gradient(28deg,#e5bdd0 49.4%,transparent 50%) left/50.2% 100% no-repeat,linear-gradient(-28deg,#dbabc5 49.4%,transparent 50%) right/50.2% 100% no-repeat,linear-gradient(0deg,#e5bdd0,transparent);border-top:0}
+.envelope-flap{height:27%;z-index:4;clip-path:polygon(0 0,100% 0,50% 100%);border:0;background:#b889a7;transform-origin:50% 0;transition:transform .65s cubic-bezier(.4,0,.2,1),opacity .4s}
+.envelope-seal{position:absolute;left:50%;top:53%;translate:-50% -50%;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#95617f;color:#f4dbe6;z-index:5;font:italic 22px var(--title);box-shadow:0 2px 5px #6b3b5d33;transition:opacity .2s,scale .3s}
+.scene-letter .promise-card{position:relative;width:81%;z-index:2;background:#fff0e7;border-color:#c39cae;box-shadow:0 5px 15px #70415720;border-radius:8px;gap:13px;color:#835771;transform:translateY(35px) scale(.88);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1) .25s,opacity .4s .15s}
+.scene-letter .promise-heart{color:#b37d96;font-size:39px}
+.scene-letter .promise-card .promise-signature{font-size:clamp(23px,3vw,35px)}
+.scene-letter[data-current-beat='1'] .promise-card{transform:translateY(-32px) rotate(-3deg);opacity:1;z-index:5}
+.scene-letter[data-current-beat='1'] .envelope-flap{transform:rotateX(178deg);opacity:.45}
+.scene-letter[data-current-beat='1'] .envelope-seal{opacity:0;scale:.6}
+.wish-deck{position:absolute;inset:7% 15% 13%;perspective:900px}
+.wish-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;border:1px solid #70877744;border-radius:19px;background:#eaf0df;box-shadow:0 12px 30px #38503f19;color:#557564;transform:translate(15px,16px) rotate(8deg) scale(.94);opacity:.65;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s;z-index:1}
+.wish-card[data-card='1']{background:#f5e4d8;color:#9c7069;transform:translate(9px,8px) rotate(4deg) scale(.97);z-index:2}
+.wish-card[data-card='2']{background:#e5e6c9;color:#7f8051;transform:translate(17px,16px) rotate(8deg) scale(.94);z-index:0}
+.wish-card>.ui-icon{width:65px;height:65px;stroke-width:1.2}
+.wish-card-index{position:absolute;top:16px;left:19px;font:11px var(--body);opacity:.55;letter-spacing:2px}
+.wish-card-label{font:500 15px/1.4 var(--body)}
+.scene-wishes[data-current-beat='0'] [data-card='0'],.scene-wishes[data-current-beat='1'] [data-card='1'],.scene-wishes[data-current-beat='2'] [data-card='2']{opacity:1;transform:translate(0,0) rotate(-3deg);z-index:3}
+.scene-wishes[data-current-beat='1'] [data-card='0'],.scene-wishes[data-current-beat='2'] [data-card='0'],.scene-wishes[data-current-beat='2'] [data-card='1']{transform:translate(-105%,6px) rotate(-17deg) scale(.9);opacity:0;z-index:4;pointer-events:none}
+.finale-connection{position:absolute;top:24%;left:4%;width:92%;height:100px;fill:none;stroke:#c49cbd;stroke-width:1;opacity:0}
+.finale-connection path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s ease}
+.scene-finale[data-current-beat='1'] .finale-connection{opacity:.65}
+.scene-finale[data-current-beat='1'] .finale-connection path{stroke-dashoffset:0}
+.scene-finale .finale-duo{position:relative;z-index:1}
+.scene-finale .forever-mark{padding:8px 14px;border-top:1px solid #bea3d044}
+.song-invitation-record:after{content:'';position:absolute;inset:7px;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 20%,#fff1 26%,transparent 32% 70%,#fff1 76%,transparent 82%);pointer-events:none}
+.song-invitation-record{position:relative}
+@media(max-height:700px) and (max-width:700px){.scene-letter .promise-card{gap:8px;padding:6%}.scene-letter .promise-heart{font-size:30px}.scene-letter .promise-card>span:last-child{font-size:10px}.scene-letter[data-current-beat='1'] .promise-card{transform:translateY(-19px) rotate(-3deg)}.wish-card{gap:14px;border-radius:14px}.wish-card>.ui-icon{width:48px;height:48px}.wish-card-label{font-size:13px}.finale-connection{top:19%;height:80px}}
+@media(prefers-reduced-motion:reduce){.envelope-flap,.envelope-seal,.scene-letter .promise-card,.wish-card,.finale-connection path{transition:none!important}}
+
+/* New expressions are used only in chapters after 17 October. */
+.wish-card-photo{display:block;width:70%;height:61%;max-height:170px;object-fit:cover;object-position:50% 31%;border-radius:11px;border:3px solid #fff8ee;box-shadow:0 4px 12px #3c354617;margin-top:6px}
+.wish-card:has(.wish-card-photo){gap:12px}
+.wish-card:has(.wish-card-photo) .wish-card-index{top:8px;left:9px;font-size:9px}
+.letter-photo-stamp{position:absolute;right:10px;bottom:9px;width:38px;height:48px;object-fit:cover;object-position:50% 30%;border:3px solid #fff1e7;box-shadow:0 2px 5px #76526822;transform:rotate(6deg);pointer-events:none}
+.gift-reaction{position:absolute;top:1%;left:50%;translate:-50% 0;width:76px;height:92px;margin:0;padding:4px;background:#fff1e5;border-radius:9px;box-shadow:0 6px 14px #7a4b5525;opacity:0;transform:translateY(20px) rotate(-8deg) scale(.8);pointer-events:none;transition:opacity .6s,transform .85s;z-index:2}
+.gift-reaction img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;border-radius:6px}
+.gift-game[data-game-phase='opened'] .gift-reaction{opacity:1;transform:translateY(0) rotate(6deg) scale(1)}
+.gift-game[data-game-phase='opened'] .gift-amount{justify-content:flex-start;padding-top:105px;padding-bottom:0}
+.scene-birthday .birthday-photo img{object-position:50% 32%}
+.scene-finale .finale-putri>img{object-position:50% 32%}
+@media(max-height:700px) and (max-width:700px){.wish-card-photo{width:70%;height:60%;border-width:2px;border-radius:8px}.wish-card:has(.wish-card-photo){gap:9px}.letter-photo-stamp{width:30px;height:39px;border-width:2px;right:8px;bottom:7px}.gift-reaction{width:65px;height:77px;top:0}.gift-game[data-game-phase='opened'] .gift-amount{padding-top:91px}}
+@media(prefers-reduced-motion:reduce){.gift-reaction{transition:none}}
+.song-invitation-record{padding:0;cursor:pointer;touch-action:manipulation}
+.song-invitation-record:focus-visible{outline:2px solid #e5bed5;outline-offset:7px}
+.song-invitation-record:hover{box-shadow:0 16px 35px #110e1645,0 0 0 5px #dbc1d011}

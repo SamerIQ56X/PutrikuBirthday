@@ -57,10 +57,10 @@ window.REWIND_STORY = [
     "next": "Lanjut",
     "copy": [
       "Awalnya kita saling follow lewat akunmu yang satu lagi.",
-      "Lalu, kita sempat saling unfollow.",
+      "Lalu, koneksi itu sempat terputus.",
       "Akhirnya terhubung lagi lewat akunmu yang benar. Sampai sekarang, aku masih senyum mengingatnya."
     ],
-    "visual": "<div class=\"instagram-memory phone-account-memory\"><div class=\"mini-phone account-phone\"><span class=\"phone-notch\"></span><div class=\"account-app-heading\"><svg class=\"ui-icon\" aria-hidden=\"true\"><use href=\"#i-camera\"/></svg><span>Instagram</span></div><div class=\"account-card account-wrong\"><img src=\"Images/PutriHijab.png\" alt=\"Foto akun pertama Putri, dengan hijab merah muda\" width=\"720\" height=\"720\"><strong>Putri</strong><span class=\"account-badge\">Akun pertama</span><span class=\"account-follow\"><svg class=\"ui-icon\" aria-hidden=\"true\"><use href=\"#i-follow\"/></svg>Mengikuti</span></div><div class=\"account-card account-correct\"><span class=\"portrait-heart\" aria-hidden=\"true\">♥</span><img src=\"Images/PutriPinkAvatar.png\" alt=\"Avatar merah muda, foto akun Putri yang benar\" width=\"1080\" height=\"1080\"><strong>Putri</strong><span class=\"account-badge\">Akun yang benar</span><span class=\"account-follow\"><svg class=\"ui-icon\" aria-hidden=\"true\"><use href=\"#i-check\"/></svg>Terhubung</span></div><div class=\"account-cancel\" aria-hidden=\"true\"><svg class=\"ui-icon\"><use href=\"#i-unlink\"/></svg><span>Sempat saling unfollow</span></div><div class=\"account-confirm\" aria-hidden=\"true\"><svg class=\"ui-icon\"><use href=\"#i-check\"/></svg></div><span class=\"phone-home\" aria-hidden=\"true\"></span></div><div class=\"account-owner\"><img src=\"Images/SamDiscord.jpg\" alt=\"Foto Sam\" width=\"568\" height=\"568\"><span>Sam</span></div></div>"
+    "visual": "<div class=\"instagram-memory phone-account-memory\"><div class=\"mini-phone account-phone\"><span class=\"phone-notch\"></span><div class=\"account-app-heading\"><svg class=\"ui-icon\" aria-hidden=\"true\"><use href=\"#i-camera\"/></svg><span>Instagram</span></div><div class=\"account-card account-wrong\"><img src=\"Images/PutriHijab.png\" alt=\"Foto akun pertama Putri, dengan hijab merah muda\" width=\"720\" height=\"720\"><strong>Putri</strong><span class=\"account-badge\">Akun pertama</span><span class=\"account-follow\"><svg class=\"ui-icon\" aria-hidden=\"true\"><use href=\"#i-follow\"/></svg>Mengikuti</span></div><div class=\"account-card account-correct\"><span class=\"portrait-heart\" aria-hidden=\"true\">♥</span><img src=\"Images/PutriPinkAvatar.png\" alt=\"Avatar merah muda, foto akun Putri yang benar\" width=\"1080\" height=\"1080\"><strong>Putri</strong><span class=\"account-badge\">Akun yang benar</span><span class=\"account-follow\"><svg class=\"ui-icon\" aria-hidden=\"true\"><use href=\"#i-check\"/></svg>Terhubung</span></div><div class=\"account-cancel\" aria-hidden=\"true\"><svg class=\"ui-icon\"><use href=\"#i-unlink\"/></svg><span>Koneksi sempat terputus</span></div><div class=\"account-confirm\" aria-hidden=\"true\"><svg class=\"ui-icon\"><use href=\"#i-check\"/></svg></div><span class=\"phone-home\" aria-hidden=\"true\"></span></div><div class=\"account-owner\"><img src=\"Images/SamDiscord.jpg\" alt=\"Foto Sam\" width=\"568\" height=\"568\"><span>Sam</span></div></div>"
   },
   {
     "id": "together",
@@ -190,7 +190,7 @@ window.REWIND_STORY = [
       "Aku menyayangi hati baikmu, kelembutanmu, dan hal-hal kecil yang membuatmu jadi dirimu.",
       "Semoga tahun ini membawa lebih banyak ketenangan dan kebahagiaan untuk hatimu."
     ],
-    "visual": "<div class=\"birthday-visual\" aria-hidden=\"true\"><span class=\"birthday-ring\"></span><figure class=\"birthday-photo\"><span class=\"portrait-heart\">♥</span><img src=\"Images/Putri.jpg\" alt=\"\" width=\"720\" height=\"1280\"></figure><span class=\"birthday-spark\">✧</span></div>"
+    "visual": "<div class=\"birthday-visual\" aria-hidden=\"true\"><span class=\"birthday-ring\"></span><figure class=\"birthday-photo\"><span class=\"portrait-heart\">♥</span><img src=\"Images/PutriSmile.png\" alt=\"\" width=\"720\" height=\"1280\"></figure><span class=\"birthday-spark\">✧</span></div>"
   },
   {
     "id": "gift",
@@ -206,7 +206,7 @@ window.REWIND_STORY = [
     "copy": [
       "Ini untukmu, dari hatiku."
     ],
-    "visual": "<div class=\"gift-reveal gift-game\" data-game-phase=\"ribbon\"><div class=\"gift-game-hud\"><span class=\"game-step is-current\" data-game-step=\"ribbon\">1 · Pita</span><i></i><span class=\"game-step\" data-game-step=\"lid\">2 · Tutup</span></div><div class=\"gift-box\" id=\"gift-box\" role=\"group\" aria-label=\"Hadiahmu, buka pita lalu angkat tutupnya\" aria-expanded=\"false\"><span class=\"gift-base\"><i></i><small>PUTRI ♡</small></span><button class=\"gift-lid\" id=\"gift-lid-handle\" data-gift-interaction=\"lid\" type=\"button\" aria-label=\"Angkat tutup hadiah ke atas\" disabled><i></i><span class=\"lid-grip\" aria-hidden=\"true\"></span></button><button class=\"ribbon-handle\" id=\"gift-ribbon-handle\" data-gift-interaction=\"ribbon\" type=\"button\" aria-label=\"Geser pita hadiah ke kanan\"><span class=\"gift-bow bow-left\"></span><span class=\"gift-bow bow-right\"></span><span class=\"ribbon-grip\" aria-hidden=\"true\">✧</span></button><span class=\"gift-gesture-guide\" aria-hidden=\"true\"><span class=\"gesture-dot\"></span><span class=\"gesture-path\"></span></span></div><div class=\"gift-drag-progress\" role=\"progressbar\" aria-label=\"Progres membuka hadiah\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\"><i></i></div><span class=\"gift-game-instruction\" data-game-instruction>Geser bintang ke kanan</span><div class=\"gift-amount\" id=\"gift-amount\" hidden><span>Untukmu, dengan cinta</span><strong dir=\"ltr\"><span id=\"amount-counter\">0</span> <small>IDR</small></strong></div></div>"
+    "visual": "<div class=\"gift-reveal gift-game\" data-game-phase=\"ribbon\"><div class=\"gift-game-hud\"><span class=\"game-step is-current\" data-game-step=\"ribbon\">1 · Geser pita</span><i></i><span class=\"game-step\" data-game-step=\"lid\">2 · Angkat tutup</span></div><div class=\"gift-box\" id=\"gift-box\" role=\"group\" aria-label=\"Hadiahmu, buka pita lalu angkat tutupnya\" aria-expanded=\"false\"><span class=\"gift-base\"><i></i><small>PUTRI ♡</small></span><button class=\"gift-lid\" id=\"gift-lid-handle\" data-gift-interaction=\"lid\" type=\"button\" aria-label=\"Angkat tutup hadiah ke atas\" disabled><i></i><span class=\"lid-grip\" aria-hidden=\"true\"></span></button><button class=\"ribbon-handle\" id=\"gift-ribbon-handle\" data-gift-interaction=\"ribbon\" type=\"button\" aria-label=\"Geser pita hadiah ke kanan\"><span class=\"gift-bow bow-left\"></span><span class=\"gift-bow bow-right\"></span><span class=\"ribbon-grip\" aria-hidden=\"true\">✧</span></button><span class=\"gift-gesture-guide\" aria-hidden=\"true\"><span class=\"gesture-dot\"></span><span class=\"gesture-path\"></span></span></div><div class=\"gift-drag-progress\" role=\"progressbar\" aria-label=\"Progres membuka hadiah\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\"><i></i></div><span class=\"gift-game-instruction\" data-game-instruction>Geser pita ke kanan</span><figure class=\"gift-reaction\" aria-hidden=\"true\"><img src=\"Images/PutriSurprise.png\" alt=\"\" width=\"470\" height=\"727\"></figure><div class=\"gift-amount\" id=\"gift-amount\" hidden><span>Untukmu, dengan cinta</span><strong dir=\"ltr\"><span id=\"amount-counter\">0</span> <small>IDR</small></strong></div></div>"
   },
   {
     "id": "letter",
@@ -223,7 +223,7 @@ window.REWIND_STORY = [
       "Kalau ada yang kamu suka, belilah dengan kartuku senilai hadiah ini.",
       "Nanti saat aku mulai bekerja, aku ingin membuatmu bahagia dengan lebih banyak hal."
     ],
-    "visual": "<div class=\"promise-visual\" aria-hidden=\"true\"><div class=\"promise-card\"><span>SAMER → PUTRI</span><span class=\"promise-heart\">♡</span><strong class=\"promise-signature\">Dengan cintaku.</strong><span>Samer, yang menyayangimu</span></div></div>"
+    "visual": "<div class=\"promise-visual\" aria-hidden=\"true\"><div class=\"envelope-back\"></div><div class=\"promise-card\"><span>SAMER → PUTRI</span><span class=\"promise-heart\">♡</span><strong class=\"promise-signature\">Dengan cintaku.</strong><span>Samer, yang menyayangimu</span></div><div class=\"envelope-front\"><img class=\"letter-photo-stamp\" src=\"Images/PutriPlayful.png\" alt=\"\" width=\"473\" height=\"666\"></div><div class=\"envelope-flap\"></div><span class=\"envelope-seal\">S</span></div>"
   },
   {
     "id": "wishes",
@@ -250,7 +250,7 @@ window.REWIND_STORY = [
         "text": "Semoga kamu menemukan pekerjaan yang menghargai waktu dan tenagamu. Kesehatanmu juga perlu dijaga."
       }
     ],
-    "visual": "<div class=\"wish-visual\" aria-hidden=\"true\"><span class=\"wish-orbit\"></span><span class=\"wish-symbol\" data-symbol>♡</span><span class=\"wish-number\" data-wish-number dir=\"ltr\">01 / 03</span></div>"
+    "visual": "<div class=\"wish-visual\" aria-hidden=\"true\"><div class=\"wish-deck\"><div class=\"wish-card\" data-card=\"0\"><span class=\"wish-card-index\">01</span><img class=\"wish-card-photo\" src=\"Images/PutriSmile.png\" alt=\"\" width=\"470\" height=\"727\"><span class=\"wish-card-label\">Istirahat</span></div><div class=\"wish-card\" data-card=\"1\"><span class=\"wish-card-index\">02</span><img class=\"wish-card-photo\" src=\"Images/PutriPlayful.png\" alt=\"\" width=\"470\" height=\"727\"><span class=\"wish-card-label\">Cerita padaku</span></div><div class=\"wish-card\" data-card=\"2\"><span class=\"wish-card-index\">03</span><img class=\"wish-card-photo\" src=\"Images/PutriSurprise.png\" alt=\"\" width=\"470\" height=\"727\"><span class=\"wish-card-label\">Jaga kesehatan</span></div></div><span class=\"wish-symbol\" data-symbol hidden>♡</span><span class=\"wish-number\" data-wish-number dir=\"ltr\">01 / 03</span></div>"
   },
   {
     "id": "finale",
@@ -266,8 +266,10 @@ window.REWIND_STORY = [
     "next": "Dari awal lagi",
     "copy": [
       "Aku sayang kamu. Tempatmu di hatiku tak tergantikan. Dari semua orang, aku memilihmu.",
-      "Aku ingin menjalani hari-hariku bersamamu, dan tetap dekat dengan hatimu. — Samer, yang menyayangimu"
+      "Aku ingin menjalani hari-hariku bersamamu, dan tetap dekat dengan hatimu. — Samer, yang menyayangimu",
+      "Lagu ini khusus untukmu. Bukan lagu yang kupilih secara acak. Ketuk piringannya untuk melihat lirik.",
+      null
     ],
-    "visual": "<div class=\"finale-visual\"><div class=\"finale-duo\"><img src=\"Images/Samer.jpg\" alt=\"Samer\" width=\"130\" height=\"130\"><span aria-hidden=\"true\">♡</span><div class=\"finale-putri\"><span class=\"portrait-heart\" aria-hidden=\"true\">♥</span><img src=\"Images/Putri.jpg\" alt=\"Putri\" width=\"130\" height=\"130\"></div></div><span class=\"finale-signature\">Samer × Putri</span><span class=\"forever-mark\" aria-hidden=\"true\">2026 — ∞</span></div>"
+    "visual": "<div class=\"finale-visual\"><svg class=\"finale-connection\" viewBox=\"0 0 360 100\" aria-hidden=\"true\"><path pathLength=\"1\" d=\"M35 60 C90 5 135 5 180 50 S270 95 325 40\"/></svg><div class=\"finale-duo\"><img src=\"Images/Samer.jpg\" alt=\"Samer\" width=\"130\" height=\"130\"><span aria-hidden=\"true\">♡</span><div class=\"finale-putri\"><span class=\"portrait-heart\" aria-hidden=\"true\">♥</span><img src=\"Images/Putri.jpg\" alt=\"Putri\" width=\"130\" height=\"130\"></div></div><span class=\"finale-signature\">Samer × Putri</span><span class=\"forever-mark\" aria-hidden=\"true\">2026 — ∞</span></div>"
   }
 ];

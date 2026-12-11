@@ -1,0 +1,65 @@
+/* Quiet full-screen lyrics, with one centered line and its translation. */
+.app-shell.lyrics-active .story-window{z-index:40}
+.app-shell.lyrics-active .site-header{z-index:50}
+.app-shell.lyrics-active .story-progress{visibility:hidden}
+.song-lyrics[hidden]{display:none!important}
+.song-lyrics{position:absolute;inset:0;z-index:45;width:100%;height:100%;overflow:hidden;display:grid;place-items:center;color:#fff7fc;background:radial-gradient(ellipse at 50% 45%,#322735 0,#211b27 65%,#1b1721 100%);isolation:isolate;pointer-events:none}
+.song-lyrics-content{position:relative;width:100%;height:100%;padding:100px clamp(30px,8vw,110px) 75px;display:grid;align-content:center;justify-items:center;text-align:center}
+.song-lyrics-credit{position:absolute;top:max(39px,env(safe-area-inset-top));right:28px;font:500 11px/1.5 var(--body);letter-spacing:1px;color:#b3a2b2;white-space:nowrap}
+.song-lyrics-stack{width:100%;max-width:1020px;display:block}
+.song-lyrics-previous,.song-lyrics-next{display:none!important}
+.song-lyrics-viewport{position:relative;display:grid;align-items:center;min-height:220px;width:100%;isolation:isolate}
+.song-lyrics-focus{grid-area:1/1;width:100%;display:grid;align-content:center;justify-items:center;gap:22px}
+.lyrics-line-out{position:absolute;inset:0;pointer-events:none}
+.song-lyrics-current{width:100%;margin:0;font:700 clamp(38px,5.2vw,64px)/1.23 var(--body);letter-spacing:-1.3px;text-wrap:balance;overflow-wrap:break-word;color:#fff7fc}
+.song-lyrics-translation{width:100%;max-width:780px;min-height:1.6em;margin:0;font:400 clamp(16px,1.8vw,21px)/1.65 var(--body);color:#baa7b7;text-align:center;text-wrap:balance}
+.lyrics-word{opacity:var(--lyric-opacity,.4);transition:opacity .075s linear,color .12s ease}
+.lyrics-word.is-current{color:#f2c9dd}
+.song-lyrics[data-waiting='true'] .song-lyrics-current{color:#d8bacb;font-weight:400}
+.story-window.is-finished{cursor:default}
+.quiet-replay{position:absolute;z-index:46;bottom:max(15px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;min-height:40px;padding:10px 16px;background:transparent;border:0;border-radius:4px;font:400 11px/1.5 var(--body);letter-spacing:.2px;color:#9a8c9f;opacity:.68;cursor:pointer;transition:opacity .2s,color .2s;pointer-events:auto;white-space:nowrap}
+.quiet-replay:hover,.quiet-replay:focus-visible{opacity:1;color:#dcc8d9}
+.quiet-replay:focus-visible{outline:1px solid #b39cb4;outline-offset:0}
+@media(max-width:700px){
+ .song-lyrics-content{padding:95px 28px 70px}
+ .song-lyrics-credit{right:22px;font-size:10px;letter-spacing:.7px}
+ .song-lyrics-current{font-size:clamp(31px,9.1vw,48px);line-height:1.23;letter-spacing:-.8px}
+ .song-lyrics[data-long-line='true'] .song-lyrics-current{font-size:clamp(28px,8vw,43px)}
+ .song-lyrics-translation{font-size:16px;line-height:1.6}
+ .song-lyrics-focus{gap:20px}
+ .song-lyrics-viewport{min-height:220px}
+}
+@media(max-height:620px){
+ .song-lyrics-content{padding-block:95px 55px}
+ .song-lyrics-viewport{min-height:195px}
+ .song-lyrics-focus{gap:16px}
+}
+@media(max-height:450px) and (min-width:701px){
+ .song-lyrics-content{padding:75px 10% 32px}
+ .song-lyrics-current{font-size:34px}
+ .song-lyrics-translation{font-size:15px}
+ .song-lyrics-viewport{min-height:145px}
+}
+@media(prefers-reduced-motion:reduce){.lyrics-word{transition:none}}
+/* The song dedication is a separate tap-to-listen page before the lyrics. */
+.scene-finale[data-current-beat='2']>.chapter-layout{visibility:hidden}
+.song-invitation{position:absolute;inset:0;z-index:12;display:grid;place-items:center;padding:85px 28px 45px;background:radial-gradient(ellipse at 50% 35%,#3d2d40,#241d2b 72%);color:#fff3fa;text-align:center}
+.song-invitation-content{width:min(100%,500px);display:flex;flex-direction:column;align-items:center}
+.song-invitation-eyebrow{font:500 10px/1.5 var(--body);letter-spacing:2.3px;color:#baa5b7}
+.song-invitation-record{width:145px;height:145px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;margin:28px 0 16px;background:radial-gradient(circle,#d4b0c4 0 27%,#433441 27.5% 28%,#1b171e 29% 39%,#3d303d 39.5% 40%,#1b171e 41% 49%,#3d303d 49.5% 50%,#1b171e 51% 59%,#3d303d 59.5% 60%,#1b171e 61%);border:1px solid #bea0b52b;box-shadow:0 16px 35px #110e1638}
+.song-record-label{font:italic 27px/1 var(--title);color:#523748}
+.song-invitation-track{font:400 11px/1.5 var(--body);letter-spacing:1.5px;color:#bba6b7}
+.song-invitation h2{font:600 clamp(32px,4vw,48px)/1.18 var(--title);letter-spacing:-.8px;text-wrap:balance;margin:27px 0 17px}
+.song-invitation-message{max-width:32ch;margin:0;color:#d3bbcd;font:400 18px/1.65 var(--body);text-wrap:balance}
+.song-invitation-cue{margin-top:34px;padding-top:17px;border-top:1px solid #c39eb133;font:500 12px/1.5 var(--body);letter-spacing:.3px;color:#f0d9e7}
+@media(max-height:700px){.song-invitation{padding:74px 27px 28px}.song-invitation-record{width:104px;height:104px;margin-top:18px;margin-bottom:10px}.song-record-label{font-size:23px}.song-invitation h2{font-size:32px;margin-top:22px;margin-bottom:13px}.song-invitation-message{font-size:16px}.song-invitation-cue{margin-top:24px;padding-top:13px}}
+@media(max-height:450px) and (min-width:701px){.song-invitation{padding:60px 8% 28px}.song-invitation-content{max-width:720px;width:100%;display:grid;grid-template-columns:150px 1fr;column-gap:30px;text-align:left;justify-items:start}.song-invitation-record{grid-column:1;grid-row:1/6;width:140px;height:140px;margin:0}.song-invitation-eyebrow,.song-invitation-track,.song-invitation h2,.song-invitation-message,.song-invitation-cue{grid-column:2}.song-invitation h2{margin:8px 0}.song-invitation-cue{margin-top:12px}}
+
+/* The record and progress follow the existing audio playback. */
+.song-invitation-record{animation:dedication-record-spin 18s linear infinite;animation-play-state:paused}
+.music-is-playing .song-invitation-record{animation-play-state:running}
+.song-invitation-progress{display:block;width:104px;height:2px;background:#b99bb22b;margin:10px 0 0;border-radius:3px;overflow:hidden;flex-shrink:0}
+.song-invitation-progress>i{display:block;width:100%;height:100%;background:#d8b6cb;transform:scaleX(var(--song-progress,0));transform-origin:left;transition:transform .3s linear}
+@keyframes dedication-record-spin{from{rotate:0deg}to{rotate:360deg}}
+@media(max-height:450px) and (min-width:701px){.song-invitation-progress{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.song-invitation-record{animation:none}.song-invitation-progress>i{transition:none}}

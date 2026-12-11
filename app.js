@@ -28,6 +28,7 @@
   let musicWanted = true;
   let musicStarted = false;
   let soundBusy = false;
+  let endingPreview = false;
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -124,9 +125,35 @@
     progress.append(step);
     steps.push(step);
   });
+  const finaleScene=scenes[story.findIndex(chapter=>chapter.id==='finale')];
+  const songInvitation=element('section','song-invitation');
+  songInvitation.dataset.beat='2';songInvitation.dataset.until='2';
+  songInvitation.hidden=true;
+  songInvitation.setAttribute('aria-labelledby','song-invitation-title');
+  const invitationContent=element('div','song-invitation-content');
+  const record=element('button','song-invitation-record');
+  record.type='button';
+  record.setAttribute('aria-label','Buka lirik lagu her');
+  record.addEventListener('click',()=>next());
+  const label=element('span','song-record-label','her');
+  record.append(label);
+  const songProgress=element('span','song-invitation-progress');
+  songProgress.setAttribute('aria-hidden','true');
+  songProgress.append(element('i'));
+  const invitationTitle=element('h2','', 'Lagu ini khusus untukmu.');
+  invitationTitle.id='song-invitation-title';
+  invitationContent.append(element('span','song-invitation-eyebrow','DARI SAMER · UNTUK PUTRI'),record,element('span','song-invitation-track','her — JVKE'),invitationTitle,element('p','song-invitation-message','Bukan lagu yang kupilih secara acak.'),element('span','song-invitation-cue','Ketuk piringannya untuk melihat lirik'));
+  invitationContent.querySelector('.song-invitation-track').after(songProgress);
+  songInvitation.append(invitationContent);
+  finaleScene.append(songInvitation);
   const confetti = element('div', 'confetti-layer');
   confetti.setAttribute('aria-hidden', 'true');
   stage.append(confetti);
+  const replayLink=element('button','quiet-replay','Ulangi cerita');
+  replayLink.type='button';
+  replayLink.hidden=true;
+  replayLink.addEventListener('click',event=>{event.stopPropagation();replay();});
+  stage.append(replayLink);
   const giftBox = document.querySelector('#gift-box');
   const motion = new window.RewindMotion(stage, reducedMotion);
   const game = new window.GiftGame(document.querySelector('.gift-game'), {
@@ -155,6 +182,9 @@
     const data = story[current];
     const beat = positions[current];
     const max = data.copy.length - 1;
+    const atEnd=current===scenes.length-1&&beat===max;
+    replayLink.hidden=!atEnd;
+    stage.classList.toggle('is-finished',atEnd);
     let label = beat < max ? 'Lanjut' : data.next;
     let tap = 'Ketuk untuk lanjut';
     if (data.date && beat === 0) { label = 'Buka kenangan'; tap = 'Ketuk untuk membuka kenangan'; }
@@ -164,10 +194,10 @@
       label = giftState === 'opened' ? data.next : game.phase === 'ribbon' ? 'Buka pita' : 'Angkat tutup';
       tap = giftState === 'opened' ? 'Ketuk untuk lanjut' : game.phase === 'ribbon' ? 'Geser pita ke kanan' : 'Angkat tutupnya';
     }
-    if (current === scenes.length - 1 && beat === max) tap = 'Ketuk untuk mengulang';
+    if (atEnd) {tap='';label='Selesai';}
     document.querySelector('#next-label').textContent = busy ? 'Sebentar…' : label;
     document.querySelector('#tap-label').textContent = busy ? 'Sebentar…' : tap;
-    nextButton.disabled = busy;
+    nextButton.disabled = busy||atEnd;
     backButton.disabled = busy;
     backButton.hidden = current === 0 && beat === 0;
     document.querySelector('#chapter-counter').textContent = `${String(current + 1).padStart(2, '0')} / ${String(scenes.length).padStart(2, '0')}`;
@@ -193,6 +223,10 @@
     // Timers can finish before animation frames in a background tab. Restore
     // the exact CSS pose before accepting another tap in either case.
     motion.reset();
+    if(story[current]?.id==='birth'&&positions[current]===2) {
+      scenes[current].dataset.birthPhase='ready';
+      announcement.textContent='12 Desember 2026. Putri berusia 23 tahun. Ketuk sekali lagi untuk melihat Putri hari ini.';
+    }
     busy = false;
     if (story[current].id === 'keepsake' && positions[current] >= 2) scenes[current].classList.add('motion-settled');
     updateControls();
@@ -225,6 +259,7 @@
     const scene = scenes[index];
     const oldBeat = positions[index];
     positions[index] = beat;
+    window.RewindLyrics?.setActive(story[index].id==='finale'&&beat===story[index].copy.length-1);
     scene.dataset.currentBeat = String(beat);
     scene.classList.remove('motion-settled');
     scene.classList.toggle('has-started', beat > 0);
@@ -323,10 +358,11 @@
     }
   }
 
-  function goTo(index) {
+  function goTo(index, bypassGiftForTest = false) {
     releaseMotion();
     let target = Math.max(0, Math.min(index, scenes.length - 1));
-    const needGift = target > giftIndex && giftState !== 'opened';
+    if(target<scenes.length-3)endingPreview=false;
+    const needGift = !bypassGiftForTest && !endingPreview && target > giftIndex && giftState !== 'opened';
     if (needGift) target = giftIndex;
     if (target !== current) {
       scenes[current].hidden = true;
@@ -350,17 +386,20 @@
   }
 
   function speakBeat() {
-    if(story[current].id==='birth'&&positions[current]===2){announcement.textContent='12 Desember 2026. Putri berusia 23 tahun.';return;}
+    if(story[current].id==='birth'&&positions[current]===2){announcement.textContent=scenes[current].dataset.birthPhase==='ready'?'12 Desember 2026. Putri berusia 23 tahun. Ketuk sekali lagi untuk melihat Putri hari ini.':'Tahun-tahun bergerak menuju 2026.';return;}
     const line = story[current].copy[positions[current]];
     announcement.textContent = typeof line === 'string' ? line : line ? `${line.heading}. ${line.text}` : story[current].date?.label || '';
   }
 
   function next() {
     if (busy) return;
-    if (!musicStarted && musicWanted) void beginMusic();
     const beat = positions[current];
+    if(current===scenes.length-1&&beat===story[current].copy.length-1)return;
+    if (!soundtrack?.playing && musicWanted) void beginMusic();
     if (beat < story[current].copy.length - 1) {
+      const fromRecord=story[current].id==='finale'&&beat===2?record.getBoundingClientRect():null;
       setBeat(current,beat+1);
+      if(fromRecord)lockMotion(window.RewindLyrics?.openFromRecord(fromRecord)||0);
       if (soundtrack?.playing) soundtrack.accent(Boolean(story[current].date && beat === 0));
       speakBeat();
       if (story[current].id === 'birthday' && beat === 0) celebrate(28);
@@ -369,7 +408,6 @@
       return;
     }
     if (current === giftIndex && giftState !== 'opened') { game.nudge(); return; }
-    if (current === scenes.length-1) { replay(); return; }
     goTo(current+1);
   }
 
@@ -379,7 +417,24 @@
     else goTo(current-1);
   }
 
+  function showLyricsForTest() {
+    const finaleIndex=story.findIndex(chapter=>chapter.id==='finale');
+    if(finaleIndex<0)return;
+    goTo(finaleIndex,true);
+    setBeat(current,story[current].copy.length-1,false);
+    if(musicWanted)void beginMusic();
+    speakBeat();
+  }
+
+  function showEndingForTest() {
+    endingPreview=true;
+    goTo(Math.max(0,scenes.length-3),true);
+    setBeat(current,0,false);
+    speakBeat();
+  }
+
   function replay() {
+    endingPreview=false;
     clearTimeout(giftTimer);
     cancelAnimationFrame(giftFrame);
     giftState = 'closed';
@@ -437,9 +492,15 @@
 
   function updateSound() {
     const playing=Boolean(soundtrack?.playing);
+    document.querySelector('.app-shell').classList.toggle('music-is-playing',playing);
     soundButton.setAttribute('aria-pressed',String(playing));
     soundButton.setAttribute('aria-label',playing?'Jeda musik':'Putar musik');
   }
+
+  soundtrack?.audio.addEventListener('timeupdate',()=>{
+    const audio=soundtrack.audio;
+    songProgress.style.setProperty('--song-progress',String(Number.isFinite(audio.duration)&&audio.duration>0?audio.currentTime/audio.duration:0));
+  });
 
   async function beginMusic() {
     if(!musicWanted||soundBusy||!soundtrack) return;
@@ -469,6 +530,7 @@
   });
   stage.addEventListener('click',event=>{
     if(event.target.closest('button,a')||performance.now()<ignoreClickUntil) return;
+    if(story[current].id==='finale'&&positions[current]===2)return;
     next();
   });
   stage.addEventListener('birthday-arrival',()=>{if(soundtrack?.playing)soundtrack.accent(true);});
@@ -487,8 +549,11 @@
   },{passive:true});
   stage.addEventListener('pointercancel',()=>{pointerStart=null;ignoreClickUntil=performance.now()+400;});
   document.addEventListener('keydown',event=>{
-    if(event.target.closest('[data-gift-interaction]'))return;
+    if(document.documentElement.classList.contains('is-loading'))return;
     if(event.repeat||event.altKey||event.ctrlKey||event.metaKey||/INPUT|TEXTAREA|SELECT/.test(event.target.tagName))return;
+    if(event.key==='8'||event.code==='Numpad8') {event.preventDefault();showLyricsForTest();return;}
+    if(event.key==='6'||event.code==='Numpad6') {event.preventDefault();showEndingForTest();return;}
+    if(event.target.closest('[data-gift-interaction]'))return;
     if(event.key==='ArrowRight'){event.preventDefault();next();}
     if(event.key==='ArrowLeft'){event.preventDefault();previous();}
     if(event.key==='Home'&&!busy){event.preventDefault();goTo(0);}
@@ -506,5 +571,7 @@
   syncMobileControls();
   updateControls();
   updateSound();
-  lockMotion(motion.play(story[0],scenes[0],0,true));
+  const openStory=()=>lockMotion(motion.play(story[0],scenes[0],0,true));
+  if(document.documentElement.classList.contains('is-loading'))document.addEventListener('rewind-ready',openStory,{once:true});
+  else openStory();
 })();
