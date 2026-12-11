@@ -1,0 +1,63 @@
+/* One birthday, one distinct thought per tap. */
+.dedication-art{display:grid;place-items:center;isolation:isolate}
+.cover-portrait{position:relative;margin:0;width:69%;padding:12px 12px 0;background:#f6edff;border:1px solid #9375ae55;border-radius:100px 100px 14px 14px;box-shadow:9px 14px 0 #8562a52b;transform:rotate(-5deg)}
+.cover-portrait>img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 39%;border-radius:90px 90px 5px 5px}
+.cover-portrait figcaption{text-align:center;font-size:15px;padding:9px}
+.cover-samer-note{position:absolute;right:0;bottom:4%;display:flex;align-items:center;gap:10px;background:#f7e7ee;border:1px solid #a77c9c77;box-shadow:4px 6px 0 #8a637a20;padding:9px 13px;border-radius:12px;transform:rotate(6deg)}
+.cover-samer-note>img{width:48px;height:48px;object-fit:cover;border-radius:50%;border:2px solid #fff2df}
+.cover-samer-note>span{font-size:11px;color:#9b6a8a;line-height:1.6}.cover-samer-note strong{display:block;font-family:var(--title);font-size:19px;font-weight:500;color:#6d4769}
+.cover-handwritten{position:absolute;bottom:-6%;font:12px Arial;letter-spacing:4px;color:#77558c}
+.scene-beginning[data-current-beat="2"] .account-confirm{opacity:1;scale:1}
+.scene-together[data-current-beat="2"] .together-samer{translate:10px 0}.scene-together[data-current-beat="2"] .together-putri{translate:-10px 0}
+.scene-finale .finale-visual{padding-bottom:0;gap:24px}
+.promise-card .promise-signature{font:600 clamp(26px,3vw,42px) var(--title);letter-spacing:0}
+
+/* The year reel is full-screen and appears only for the 2003 → 2026 transition. */
+.birth-journey{position:absolute;inset:0;z-index:10;display:none;pointer-events:none;overflow:hidden;color:#ffecd4;direction:ltr;isolation:isolate}
+.is-year-journey .birth-journey{display:block}
+.time-curtain{position:absolute;top:0;bottom:0;width:50.2%;background:#352236;z-index:-2}
+.time-curtain:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 100% 50%,#7c3e6244,transparent 75%)}
+.time-curtain-left{left:0}.time-curtain-right{right:0}.time-curtain-right:after{background:radial-gradient(ellipse at 0 50%,#7c3e6244,transparent 75%)}
+.year-stage{position:absolute;left:0;right:0;top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;z-index:2}
+.journey-caption{font-family:var(--body);font-size:18px;direction:rtl;color:#dab1c8;letter-spacing:.3px}
+.year-window{height:1em;overflow:hidden;font:900 clamp(82px,21vw,160px)/1 Arial,sans-serif;letter-spacing:-5px;font-variant-numeric:tabular-nums;padding-inline:7px}
+.year-reel{font:inherit;line-height:1;will-change:transform}
+.year-reel>span{display:block;height:1em;line-height:1}
+.journey-age{display:flex;align-items:baseline;justify-content:center;gap:10px;color:#dc9dbd;direction:rtl}
+.journey-age strong{font:700 60px/1 Arial,sans-serif;font-variant-numeric:tabular-nums;display:inline-block;min-width:1.2em}
+.journey-age>span{font-size:18px}
+.journey-birthday{font:500 19px Arial;letter-spacing:3px;color:#ffe5be;opacity:0;transform:translateY(20px);transition:opacity .45s,transform .65s}
+.journey-heart{font-size:28px;color:#df91b5;opacity:0;scale:.3;transition:opacity .6s,scale .8s}
+.time-rays{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.time-rays i{position:absolute;left:50%;top:50%;width:1px;height:34vh;background:linear-gradient(transparent,#e0b2cb88,transparent);transform-origin:50% 0;transform:rotate(var(--angle)) translateY(150px);opacity:0;will-change:scale,opacity}
+.arrival-glow{position:absolute;left:50%;top:50%;width:110vmax;height:110vmax;translate:-50% -50%;background:radial-gradient(ellipse,#ffecce99 0,#f8b5d15c 22%,transparent 60%);border-radius:50%;opacity:0;z-index:1;mix-blend-mode:screen}
+.scene-birth.is-year-journey .young-putri,.scene-birth.is-year-journey .grown-putri{transition:none!important}
+.scene-birth.is-year-journey[data-birth-phase="counting"] .chapter-heading,.scene-birth.is-year-journey[data-birth-phase="landed"] .chapter-heading,.scene-birth.is-year-journey[data-birth-phase="counting"] .narrative-slot,.scene-birth.is-year-journey[data-birth-phase="landed"] .narrative-slot,.scene-birth.is-year-journey[data-birth-phase="counting"] .birth-years,.scene-birth.is-year-journey[data-birth-phase="landed"] .birth-years{opacity:0}
+.scene-birth.is-year-journey[data-birth-phase="counting"] .grown-putri,.scene-birth.is-year-journey[data-birth-phase="landed"] .grown-putri{opacity:0}
+.scene-birth[data-birth-phase="landed"] .journey-birthday,.scene-birth[data-birth-phase="reveal"] .journey-birthday{opacity:1;transform:translateY(0)}
+.scene-birth[data-birth-phase="landed"] .journey-heart,.scene-birth[data-birth-phase="reveal"] .journey-heart{opacity:1;scale:1}
+.scene-birth .birth-years{gap:12px;height:44px}
+.scene-birth .birth-years strong{font-size:42px;color:#8f3d65}
+.scene-birth .birth-years .birth-from,.scene-birth .birth-years .birth-to{font-size:12px}
+@media(max-width:700px){
+  .cover-portrait{width:67%;padding:9px 9px 0;box-shadow:6px 9px 0 #8562a52b}
+  .cover-portrait figcaption{font-size:13px;padding:7px}.cover-samer-note{gap:8px;padding:7px 10px}.cover-samer-note>img{width:38px;height:38px}.cover-samer-note strong{font-size:16px}
+  .cover-handwritten{font-size:10px;letter-spacing:3px}
+  .year-stage{gap:22px}.year-window{font-size:24vw;letter-spacing:-4px}.journey-caption{font-size:17px}.journey-age strong{font-size:58px}.journey-birthday{font-size:18px;letter-spacing:2px}
+}
+@media(max-height:700px) and (max-width:700px){
+  .cover-samer-note>img{width:31px;height:31px}.cover-samer-note>span{font-size:10px}.cover-samer-note strong{font-size:14px}
+  .cover-portrait figcaption{font-size:11px;padding:5px}.cover-handwritten{bottom:-8%;font-size:9px}
+  .year-stage{gap:18px}.journey-caption{font-size:15px}.journey-age strong{font-size:48px}.journey-age>span{font-size:16px}.journey-birthday{font-size:16px}
+  .scene-birth .birth-years strong{font-size:35px}.scene-birth .birth-years{height:37px}
+}
+@media(min-width:701px) and (max-height:500px){
+  .year-stage{gap:13px}.year-window{font-size:100px}.journey-age strong{font-size:43px}.journey-caption{font-size:15px}.journey-birthday{font-size:16px}.journey-heart{font-size:23px}
+  .scene-birth .birth-years strong{font-size:31px}.scene-birth .birth-years{height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  .birth-journey{display:none!important}
+  .scene-birth[data-current-beat="2"] .birth-journey{display:block!important}
+  .year-reel{will-change:auto}.time-rays{display:none}
+  .journey-birthday,.journey-heart{transition:none}
+}

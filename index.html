@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17151c">
+  <meta name="description" content="Kenangan Samer dan Putri, dari perkenalan pertama hingga hari ulang tahunmu.">
+  <title>Ulang Tahun Putri — Dari Samer</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="interactive.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="scenes.css">
+  <link rel="stylesheet" href="immersive.css">
+  <link rel="stylesheet" href="birthday.css">
+  <link rel="stylesheet" href="indonesia.css">
+  <script src="music.js" defer></script>
+  <script src="story.js" defer></script>
+  <script src="birth-sequence.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="gift-game.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-heart" viewBox="0 0 32 32"><path d="M16 27S3 19 3 10a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 9-13 17-13 17Z"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 32 32"><path d="M5 18v-4a11 11 0 0 1 22 0v4M5 15H3v10h6V15H5Zm22 0h2v10h-6V15h4ZM26 26c0 3-4 3-8 3"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 32 32"><path d="M5 25v-5m7 5V15m7 10V10m7 15V5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 32 32"><rect x="7" y="2" width="18" height="28" rx="4"/><path d="M13 6h6m-4 20h2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="7"/><circle cx="16" cy="16" r="6"/><circle cx="24" cy="8" r="1"/></symbol>
+    <symbol id="i-follow" viewBox="0 0 32 32"><circle cx="12" cy="10" r="5"/><path d="M3 27v-3a9 9 0 0 1 18 0v3m4-16v12m-6-6h12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 32 32"><path d="m6 17 7 7L27 8"/></symbol>
+    <symbol id="i-unlink" viewBox="0 0 32 32"><path d="m4 4 24 24M13 7l3-3a8 8 0 0 1 12 12l-3 3M19 25l-3 3A8 8 0 0 1 4 16l3-3m3 9 4-4m4-4 4-4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 32 32"><path d="M27 22H12l-8 6V5h24v17ZM9 11h14M9 16h9"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 8v9l6 4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 32 32"><path d="M6 23h20l-3-5v-7a7 7 0 0 0-14 0v7l-3 5Zm7 4c1 3 5 3 6 0M16 2v2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 32 32"><path d="M27 20A12 12 0 0 1 12 4a12 12 0 1 0 15 16Z"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 32 32"><path d="m3 8 7 7 6-11 6 11 7-7-3 17H6L3 8Zm4 21h18"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="23" rx="3"/><path d="M4 13h24M10 3v7m12-7v7M10 19h3m6 0h3m-12 5h3m6 0h3"/></symbol>
+    <symbol id="i-envelope" viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="21" rx="3"/><path d="m4 8 12 10L28 8M4 25l8-10m16 10-8-10"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 32 32"><path d="M7 3h18v26l-9-6-9 6V3Z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 32 32"><path d="M6 26C-3 9 14 2 29 3c0 15-6 29-23 23Zm-2 3L23 10m-6 5 1 8m-7-2-6-1"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 32 32"><path d="M4 14h24v14H4V14Zm0 5c4 5 8-5 12 0s8-5 12 0M16 7v7M3 29h26"/><path class="cake-flame" d="M16 7c-5-3 0-7 0-7s5 4 0 7Z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="24" rx="2"/><circle cx="11" cy="12" r="3"/><path d="m4 25 8-8 5 5 5-9 7 12"/></symbol>
+  </defs></svg>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Cerita kita, kembali ke awal"><span class="brand-mark" aria-hidden="true">✳</span><span>Cerita kita<span class="brand-dot">.</span></span><small>2026</small></a>
+      <span class="header-names" lang="en" dir="ltr">SAMER & PUTRI</span>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Putar musik" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 4-6 5H2v6h3l6 5V4Z"/><path class="sound-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-cross" d="m16 9 6 6m0-6-6 6"/></svg><span class="sound-label">Musik</span></button>
+    </header>
+    <nav class="story-progress" id="story-progress" aria-label="Bab cerita kita"></nav>
+    <main class="story-window" id="story-window" tabindex="0" aria-label="Cerita kita"></main>
+    <footer class="story-footer">
+      <div class="chapter-info"><span id="chapter-counter" class="chapter-counter" dir="ltr">01 / 12</span><span id="chapter-name" class="chapter-name">Ulang tahunmu</span></div>
+      <div class="story-controls"><button class="back-button" id="back-button" type="button">Kembali</button><button class="next-button" id="next-button" type="button"><span id="next-label">Mulai</span><span aria-hidden="true">✧</span></button></div>
+      <div class="tap-guide"><span class="tap-ring" aria-hidden="true"></span><span id="tap-label">Ketuk untuk lanjut</span><span class="beat-dots" id="beat-dots" role="img" aria-label="Awal bab"></span></div>
+    </footer>
+    <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+  </div>
+  <noscript><p class="noscript-message">Aktifkan JavaScript untuk membuka kenangan dan menikmati cerita ini.</p></noscript>
+</body>
+</html>
