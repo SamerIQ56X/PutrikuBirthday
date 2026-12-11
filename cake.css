@@ -1,0 +1,86 @@
+/* A cake illustration built as real touch targets, sized for the story viewport. */
+.scene-cake .visual-stage{min-height:255px}
+.visual-stage>.cake-game{position:relative;width:min(100%,330px);height:340px;isolation:isolate}
+.cake-candles{position:absolute;left:23%;right:23%;top:0;height:95px;display:flex;justify-content:space-between;z-index:5}
+.cake-candle{position:relative;width:50px;height:96px;padding:0;background:transparent;border:0;touch-action:manipulation;cursor:pointer}
+.candle-wax{position:absolute;top:43px;left:19px;width:12px;height:50px;border-radius:4px 4px 1px 1px;background:repeating-linear-gradient(145deg,#d28aa6 0 7px,#f9d5dc 8px 14px);box-shadow:2px 0 0 #7e496b22}
+.candle-wax:before{content:'';position:absolute;width:2px;height:8px;left:5px;top:-7px;background:#6a4750}
+.candle-flame{position:absolute;top:12px;left:15px;width:20px;height:30px;border-radius:70% 30% 65% 35%;rotate:-12deg;background:radial-gradient(ellipse at 50% 80%,#fffbd4 0 20%,#ffd781 35%,#eaa15b 72%);box-shadow:0 0 20px #f3ba6e66;transform-origin:50% 100%;animation:candle-flicker 1.4s ease-in-out infinite alternate;transition:opacity .22s,scale .3s}
+.cake-candle:nth-child(2) .candle-flame{animation-delay:-.8s}.cake-candle:nth-child(3) .candle-flame{animation-delay:-.35s}
+.cake-candle.is-out .candle-flame{opacity:0;scale:.15;animation:none}
+.candle-smoke{position:absolute;top:15px;left:23px;width:10px;height:23px;border-left:2px solid #a58e9b77;border-radius:50%;opacity:0;pointer-events:none}
+.cake-candle.is-out .candle-smoke{animation:candle-smoke 1.1s ease-out both}
+.cake-top{position:absolute;left:11%;right:11%;top:76px;height:44px;border-radius:50%;background:#fff1e7;border:1px solid #d8a5b8;z-index:4;box-shadow:inset 0 -7px 0 #efd1d8}
+.cake-body{position:absolute;left:11%;right:11%;top:95px;height:125px;border-radius:0 0 45% 45%/0 0 16% 16%;background:linear-gradient(90deg,#d79cb4,#efbecb 40%,#e0a4bb);border:1px solid #bb7f9b;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;overflow:hidden}
+.cake-age{position:relative;z-index:3;font:500 65px/1 var(--title);color:#fff2dd;letter-spacing:-3px;text-shadow:0 2px 0 #ac6a872a}
+.cake-name{font:500 9px/1.4 var(--body);letter-spacing:3px;color:#945a75}
+.cake-icing{position:absolute;top:0;left:0;right:0;height:28px;background:#f9e8dc;border-radius:0 0 18px 12px}
+.cake-plate{position:absolute;left:3%;right:3%;top:196px;height:47px;border-radius:50%;background:#f7e7d6;border:1px solid #bc91a744;box-shadow:0 12px 23px #8a4c6c1a;z-index:1}
+.cake-instruction{position:absolute;top:253px;left:0;right:0;margin:0;text-align:center;font:400 13px/1.6 var(--body);color:#855469;text-wrap:balance}
+.cake-status{position:absolute;top:311px;left:0;right:0;text-align:center;font:500 10px/1.5 var(--body);letter-spacing:.4px;color:#aa6984}
+.cake-game.is-complete .cake-age{animation:cake-wish .75s ease both}
+.cake-candle:focus-visible{outline:1px solid #92506e;outline-offset:1px;border-radius:15px}
+.scene-cake .narrative-slot>p{font-size:17px;line-height:1.7}
+@keyframes candle-flicker{from{transform:scale(.94,1);rotate:-8deg}to{transform:scale(1.06,.91);rotate:5deg}}
+@keyframes candle-smoke{0%{opacity:0;translate:0 10px}20%{opacity:.7}100%{opacity:0;translate:10px -38px;scale:1.5}}
+@keyframes cake-wish{0%{scale:1}45%{scale:1.16}100%{scale:1}}
+@media(max-width:700px){.scene-cake .chapter-layout{padding:78px 26px 24px;gap:12px;grid-template-rows:auto minmax(250px,1fr) auto}.scene-cake .visual-stage{min-height:250px}.visual-stage>.cake-game{width:min(100%,280px);height:300px}.scene-cake .narrative-slot{min-height:0}.scene-cake .narrative-slot>p{font-size:15px;line-height:1.65}.cake-instruction{top:245px;font-size:12px}.cake-status{top:287px}}
+@media(max-height:700px) and (max-width:700px){.scene-cake .chapter-layout{padding:71px 23px 18px;gap:9px;grid-template-rows:auto minmax(218px,1fr) auto}.scene-cake .chapter-heading h2{font-size:25px}.scene-cake .eyebrow{font-size:10px;margin-bottom:6px}.scene-cake .visual-stage{min-height:218px}.visual-stage>.cake-game{height:228px;width:240px}.cake-candles{top:0;height:73px}.cake-candle{height:75px}.candle-wax{height:31px}.cake-top{top:63px;height:31px}.cake-body{top:77px;height:88px}.cake-age{font-size:48px}.cake-name{font-size:8px}.cake-icing{height:17px}.cake-plate{top:148px;height:33px}.cake-instruction{top:188px;font-size:11px;line-height:1.45}.cake-status{top:222px;font-size:9px}.scene-cake .narrative-slot>p{font-size:13px;line-height:1.6}}
+@media(min-width:701px) and (max-height:500px){.scene-cake .chapter-layout{padding:75px 5% 20px;gap:14px 5%}.scene-cake .visual-stage{min-height:220px}.visual-stage>.cake-game{scale:.78}.scene-cake .narrative-slot>p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.candle-flame,.cake-candle.is-out .candle-smoke,.cake-game.is-complete .cake-age{animation:none}.cake-candle.is-out .candle-smoke{opacity:0}.candle-flame{transition:none}}
+
+.cake-name{position:relative;z-index:3;font-size:11px;letter-spacing:.25px;color:#8b506b;text-transform:none}
+.cake-body,.cake-top{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.cake-candles{transition:opacity .4s,translate .6s}
+.has-slice .cake-body,.has-slice .cake-top{transform:translateX(-22px) scale(.86)}
+.has-slice .cake-candles{opacity:0;translate:-15px -8px;pointer-events:none}
+.cake-slice{position:absolute;z-index:8;top:103px;right:-2%;width:100px;height:102px;padding:0;border:0;background:transparent;touch-action:manipulation;cursor:pointer;filter:drop-shadow(0 7px 8px #8a4f6b22);animation:cake-slice-serve .75s cubic-bezier(.2,.8,.2,1) both;transition:opacity .35s,transform .5s}
+.cake-slice svg{display:block;width:100%;height:100%}
+.cake-slice:focus-visible{outline:1px solid #9b5d7a;outline-offset:4px;border-radius:12px}
+.slice-bite-one,.slice-bite-two{transition:r .2s ease}
+.bite-one .slice-bite-one{r:19px}
+.bite-two .slice-bite-two{r:24px}
+.cake-slice.is-eaten{opacity:0;transform:translateY(-20px) scale(.7);pointer-events:none}
+@keyframes cake-slice-serve{from{opacity:0;translate:-35px 10px;rotate:-10deg}to{opacity:1;translate:0 0;rotate:0deg}}
+@media(max-height:700px) and (max-width:700px){.cake-name{font-size:10px;letter-spacing:.05px}.cake-slice{top:86px;right:-1%;width:84px;height:87px}.has-slice .cake-body,.has-slice .cake-top{transform:translateX(-20px) scale(.83)}}
+@media(prefers-reduced-motion:reduce){.cake-slice{animation:none}.cake-body,.cake-top,.cake-candles,.cake-slice,.slice-bite-one,.slice-bite-two{transition:none}}
+.cake-slice.is-eaten{animation:none}
+
+/* Personal table scene: two untouched portraits, layered frosting and a fork. */
+.cake-person{position:absolute;z-index:6;top:2px;width:60px;margin:0;padding:4px 4px 3px;background:#fff5ed;border:1px solid #cfa5b844;box-shadow:0 5px 15px #8a49631c;border-radius:9px;pointer-events:none}
+.cake-person img{display:block;width:100%;height:61px;object-fit:cover;object-position:50% 36%;border-radius:5px}
+.cake-person figcaption{font:400 9px/1.5 var(--body);color:#9a647d;text-align:center;margin-top:2px}
+.cake-person-samer{left:-13px;transform:rotate(-7deg)}
+.cake-person-putri{right:-13px;transform:rotate(7deg)}
+.cake-body{background:linear-gradient(90deg,#c989a5 0,#e9b1c5 22%,#f0c5d2 48%,#df9db8 83%,#c27c9b 100%);box-shadow:inset 0 -8px 11px #a65b7a18,0 8px 8px #8d506b15;border-color:#bb789650}
+.cake-body:before{content:'';position:absolute;left:0;right:0;bottom:12px;height:11px;border-bottom:2px solid #fff0df88;border-radius:50%;box-shadow:0 4px 0 #aa6d8d22}
+.cake-top{background:radial-gradient(ellipse at 40% 25%,#fff8ed,#f7e5dd 75%);border:1px solid #ddb1bf;box-shadow:inset 0 -5px 0 #e6bac9,0 3px 2px #aa668324}
+.cake-top:before{content:'';position:absolute;inset:4px 8px;border:2px dotted #fffaf1;border-radius:50%;opacity:.9}
+.cake-icing{height:24px;border-radius:0 0 30% 30%/0 0 18px 18px;background:linear-gradient(#fff0e7,#f4d9dd);box-shadow:0 3px 3px #a7668415}
+.cake-plate{background:radial-gradient(ellipse,#fff9ed 0 56%,#ead9d2 58% 63%,#fff2e5 65%);box-shadow:0 9px 18px #81516b20}
+.has-slice .cake-body,.has-slice .cake-top{transform:none}
+.has-slice .cake-candles{opacity:0;translate:0 -8px}
+.has-slice .cake-top{clip-path:polygon(0 0,100% 0,100% 53%,76% 75%,100% 100%,0 100%)}
+.cake-body:after{content:'';position:absolute;right:-1px;top:12px;width:22%;height:83%;background:repeating-linear-gradient(0deg,#ebc6b5 0 16px,#fff1db 17px 24px,#c789a0 25px 26px);clip-path:polygon(0 10%,100% 0,100% 100%,0 77%);opacity:0;transition:opacity .5s}
+.has-slice .cake-body:after{opacity:1}
+.cake-slice:before{content:'';position:absolute;z-index:-1;left:-5%;right:-5%;height:22%;bottom:-1%;border-radius:50%;background:radial-gradient(ellipse,#fff9ed 0 65%,#d8c6bd 68%,#fff1e3 73%);box-shadow:0 4px 8px #79526920}
+.slice-bite-three{transition:r .2s ease}
+.bite-three .slice-bite-three{r:65px}
+.cake-fork{position:absolute;z-index:12;width:40px;height:73px;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 3px #653c4b25)}
+.cake-fork svg{display:block;width:100%;height:100%}
+.cake-crumbs{position:absolute;width:20px;height:15px;z-index:10;pointer-events:none}
+.cake-crumbs i{position:absolute;width:3px;height:3px;border-radius:1px;background:#d8ad94;opacity:0}
+.cake-crumbs i:nth-child(2){left:7px;top:3px;background:#f8e6c7}.cake-crumbs i:nth-child(3){left:14px;top:-2px;background:#c986a1}
+.cake-crumbs.is-falling i{animation:cake-crumb-drop .5s ease-out both}.cake-crumbs.is-falling i:nth-child(2){animation-delay:.05s}.cake-crumbs.is-falling i:nth-child(3){animation-delay:.1s}
+@keyframes cake-crumb-drop{0%{opacity:1;translate:0 0;rotate:0deg}80%{opacity:.8}100%{opacity:0;translate:3px 23px;rotate:60deg}}
+@media(max-height:700px) and (max-width:700px){.cake-person{width:49px;padding:3px;top:0;border-radius:7px}.cake-person img{height:49px;border-radius:4px}.cake-person figcaption{font-size:8px;margin-top:1px}.cake-person-samer{left:-14px}.cake-person-putri{right:-14px}.cake-icing{height:17px}.cake-fork{width:32px;height:61px}.cake-body:after{top:10px;background:repeating-linear-gradient(0deg,#ebc6b5 0 10px,#fff1db 11px 16px,#c789a0 17px 18px)}}
+@media(prefers-reduced-motion:reduce){.cake-crumbs.is-falling i{animation:none}.cake-body:after,.slice-bite-three{transition:none}}
+
+.cake-samer-quip{position:absolute;z-index:9;top:0;left:63px;width:calc(100% - 126px);margin:0;padding:9px 8px;border:1px solid #d5afc055;border-radius:12px;background:#fff4e9;box-shadow:0 4px 12px #7c4d6712;color:#9b637c;font:400 12px/1.45 var(--body);text-align:center;text-wrap:balance;pointer-events:none}
+.cake-samer-quip:before{content:'';position:absolute;left:-5px;top:21px;width:8px;height:8px;background:#fff4e9;border-left:1px solid #d5afc055;border-bottom:1px solid #d5afc055;rotate:45deg}
+.has-samer .cake-person-samer{animation:samer-joins-cake .55s cubic-bezier(.2,.8,.2,1) both}
+.has-samer .cake-samer-quip{animation:samer-cake-quip .5s .12s ease both}
+@keyframes samer-joins-cake{from{opacity:0;translate:-18px 8px;scale:.9}to{opacity:1;translate:0 0;scale:1}}
+@keyframes samer-cake-quip{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+@media(max-height:700px) and (max-width:700px){.cake-samer-quip{left:49px;width:calc(100% - 98px);font-size:10.5px;line-height:1.4;padding:6px 7px;top:0}}
+@media(prefers-reduced-motion:reduce){.has-samer .cake-person-samer,.has-samer .cake-samer-quip{animation:none}}

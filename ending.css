@@ -47,3 +47,14 @@
 .song-invitation-record{padding:0;cursor:pointer;touch-action:manipulation}
 .song-invitation-record:focus-visible{outline:2px solid #e5bed5;outline-offset:7px}
 .song-invitation-record:hover{box-shadow:0 16px 35px #110e1645,0 0 0 5px #dbc1d011}
+
+/* Lift the lid first; reveal the photo and amount only after the box clears. */
+.gift-game .gift-box.is-open{animation:gift-box-clear 1.15s cubic-bezier(.22,.7,.2,1) both;opacity:0;transform:translateY(65px) scale(.7);transition:none}
+.gift-game .gift-box.is-open .gift-lid{animation:gift-lid-lift .85s cubic-bezier(.2,.8,.2,1) both;transition:none}
+.gift-game .gift-amount{animation:gift-note-enter .75s cubic-bezier(.2,.8,.2,1) both;justify-content:flex-start;padding-top:105px;padding-bottom:0}
+.gift-game[data-game-phase='opening'] .gift-reaction{opacity:1;transform:translateY(0) rotate(6deg) scale(1);transition-delay:.95s}
+@keyframes gift-box-clear{0%,30%{opacity:1;transform:translateY(0) scale(1) rotate(-6deg)}100%{opacity:0;transform:translateY(65px) scale(.7) rotate(0)}}
+@keyframes gift-lid-lift{0%{opacity:1;transform:translateY(0) rotate(0)}55%{opacity:1;transform:translate(12px,-95px) rotate(8deg)}100%{opacity:0;transform:translate(24px,-135px) rotate(12deg)}}
+@keyframes gift-note-enter{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@media(max-height:700px) and (max-width:700px){.gift-game .gift-amount{padding-top:91px}}
+@media(prefers-reduced-motion:reduce){.gift-game .gift-box.is-open,.gift-game .gift-box.is-open .gift-lid,.gift-game .gift-amount{animation:none}.gift-game[data-game-phase='opening'] .gift-reaction{transition:none}}

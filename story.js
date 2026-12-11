@@ -193,6 +193,22 @@ window.REWIND_STORY = [
     "visual": "<div class=\"birthday-visual\" aria-hidden=\"true\"><span class=\"birthday-ring\"></span><figure class=\"birthday-photo\"><span class=\"portrait-heart\">♥</span><img src=\"Images/PutriSmile.png\" alt=\"\" width=\"720\" height=\"1280\"></figure><span class=\"birthday-spark\">✧</span></div>"
   },
   {
+    "id": "cake",
+    "chapter": "Kue kecil untukmu",
+    "eyebrow": "23 tahun · Buat harapanmu",
+    "title": [
+      "Kue untukmu,",
+      "dari jauh."
+    ],
+    "color": "#efcdd5",
+    "accent": "#98566e",
+    "next": "Buka hadiahmu",
+    "copy": [
+      "Tahun ini aku masih jauh darimu. Insyaallah, di tahun-tahun berikutnya aku bisa merayakannya di sisimu. Untuk sekarang, pacarmu membuatkan kue kecil ini secara online."
+    ],
+    "visual": "<div class=\"cake-game\" id=\"cake-game\"><figure class=\"cake-person cake-person-samer\" hidden aria-hidden=\"true\"><img src=\"Images/Samer.jpg\" alt=\"Samer\" width=\"120\" height=\"150\"><figcaption>Samer</figcaption></figure><p class=\"cake-samer-quip\" hidden>Aku juga mau makan kue bareng kamu, hehe.</p><figure class=\"cake-person cake-person-putri\"><img src=\"Images/Putri.jpg\" alt=\"Putri\" width=\"120\" height=\"150\"><figcaption>Putri</figcaption></figure><div class=\"cake-candles\"><button class=\"cake-candle\" type=\"button\" aria-label=\"Padamkan lilin pertama\" aria-pressed=\"false\"><span class=\"candle-flame\"></span><span class=\"candle-smoke\"></span><span class=\"candle-wax\"></span></button><button class=\"cake-candle\" type=\"button\" aria-label=\"Padamkan lilin kedua\" aria-pressed=\"false\"><span class=\"candle-flame\"></span><span class=\"candle-smoke\"></span><span class=\"candle-wax\"></span></button><button class=\"cake-candle\" type=\"button\" aria-label=\"Padamkan lilin ketiga\" aria-pressed=\"false\"><span class=\"candle-flame\"></span><span class=\"candle-smoke\"></span><span class=\"candle-wax\"></span></button></div><div class=\"cake-top\"></div><div class=\"cake-body\"><span class=\"cake-age\">23</span><span class=\"cake-name\">Happy Birthday Baboo</span><div class=\"cake-icing\"></div></div><div class=\"cake-plate\"></div><button class=\"cake-slice\" type=\"button\" aria-label=\"Makan sepotong kue\" hidden><svg viewBox=\"0 0 120 110\" aria-hidden=\"true\"><defs><mask id=\"slice-bites\"><rect width=\"120\" height=\"110\" fill=\"white\"/><circle class=\"slice-bite-one\" cx=\"101\" cy=\"27\" r=\"0\" fill=\"black\"/><circle class=\"slice-bite-two\" cx=\"90\" cy=\"71\" r=\"0\" fill=\"black\"/><circle class=\"slice-bite-three\" cx=\"39\" cy=\"70\" r=\"0\" fill=\"black\"/></mask></defs><g mask=\"url(#slice-bites)\"><defs><linearGradient id=\"slice-side\" x1=\"0\" x2=\"1\"><stop stop-color=\"#dca0b1\"/><stop offset=\"1\" stop-color=\"#c57d97\"/></linearGradient></defs><path d=\"M16 33 97 15 108 48 108 89 26 105 16 65Z\" fill=\"url(#slice-side)\" stroke=\"#b57b97\"/><path d=\"M20 54 106 36 108 48 23 67Z\" fill=\"#f8e9d5\"/><path d=\"M24 78 108 61 108 75 26 93Z\" fill=\"#f8e9d5\"/><path d=\"M16 33 97 15 108 39 26 58Z\" fill=\"#fff0e4\" stroke=\"#d1a5b7\"/><circle cx=\"68\" cy=\"31\" r=\"7\" fill=\"#cc799c\"/><path d=\"M32 71h2m12-4h2m16-2h1m17-5h2M35 96h2m13-4h2m21-5h2\" stroke=\"#b7768a\" stroke-width=\"2\" stroke-linecap=\"round\"/></g></svg></button><span class=\"cake-fork\" aria-hidden=\"true\"><svg viewBox=\"0 0 55 100\"><path d=\"M17 13v23c0 8 18 8 18 0V13M23 13v21m6-21v21M26 43v48\" fill=\"none\" stroke=\"#b5a8af\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M14 11 34 7 38 22 17 27Z\" fill=\"#f7e9d4\" stroke=\"#c893a8\"/><path d=\"m16 19 20-4\" stroke=\"#d69ab0\" stroke-width=\"5\"/><path d=\"m14 11 20-4 3 6-21 4Z\" fill=\"#fff5e9\"/></svg></span><span class=\"cake-crumbs\" aria-hidden=\"true\"><i></i><i></i><i></i></span><p class=\"cake-instruction\">Buat satu harapan, lalu ketuk api di setiap lilin untuk memadamkannya.</p><span class=\"cake-status\" role=\"status\" aria-live=\"polite\">0 / 3 lilin padam</span></div>"
+  },
+  {
     "id": "gift",
     "chapter": "Hadiahmu",
     "eyebrow": "Dari Samer untuk Putri",

@@ -17,6 +17,7 @@
   const outgoing = new WeakMap();
   const gateTimers = new WeakMap();
   const giftIndex = story.findIndex(chapter => chapter.id === 'gift');
+  const cakeIndex = story.findIndex(chapter => chapter.id === 'cake');
   let current = 0;
   let busy = false;
   let unlockTimer;
@@ -156,6 +157,17 @@
   stage.append(replayLink);
   const giftBox = document.querySelector('#gift-box');
   const motion = new window.RewindMotion(stage, reducedMotion);
+  const cakeGame=new window.CakeGame(document.querySelector('#cake-game'),{
+    onInteract:()=>{if(!musicStarted&&musicWanted)void beginMusic();},
+    onReady:()=>{
+      announcement.textContent='Semua lilin sudah padam. Ketuk potongan kue untuk mencicipinya, Baboo.';
+      updateControls();
+    },
+    onComplete:()=>{
+      if(current===cakeIndex)goTo(giftIndex);
+      else updateControls();
+    }
+  });
   const game = new window.GiftGame(document.querySelector('.gift-game'), {
     onInteract: () => { if (!musicStarted && musicWanted) void beginMusic(); },
     onStep: () => {
@@ -194,6 +206,7 @@
       label = giftState === 'opened' ? data.next : game.phase === 'ribbon' ? 'Buka pita' : 'Angkat tutup';
       tap = giftState === 'opened' ? 'Ketuk untuk lanjut' : game.phase === 'ribbon' ? 'Geser pita ke kanan' : 'Angkat tutupnya';
     }
+    if(current===cakeIndex){label=cakeGame.phase==='candles'?'Padamkan lilinnya':'Cicipi kuenya';tap=cakeGame.phase==='candles'?'Ketuk setiap api lilin':'Ketuk potongan kuenya';}
     if (atEnd) {tap='';label='Selesai';}
     document.querySelector('#next-label').textContent = busy ? 'Sebentar…' : label;
     document.querySelector('#tap-label').textContent = busy ? 'Sebentar…' : tap;
@@ -362,8 +375,10 @@
     releaseMotion();
     let target = Math.max(0, Math.min(index, scenes.length - 1));
     if(target<scenes.length-3)endingPreview=false;
-    const needGift = !bypassGiftForTest && !endingPreview && target > giftIndex && giftState !== 'opened';
-    if (needGift) target = giftIndex;
+    const needCake=!bypassGiftForTest&&!endingPreview&&target>=giftIndex&&!cakeGame.completed;
+    const needGift = !needCake&&!bypassGiftForTest && !endingPreview && target > giftIndex && giftState !== 'opened';
+    if(needCake)target=cakeIndex;
+    else if (needGift) target = giftIndex;
     if (target !== current) {
       scenes[current].hidden = true;
       scenes[current].classList.remove('is-active');
@@ -381,7 +396,7 @@
       focusTarget.focus({preventScroll:true});
       document.title = `${story[current].chapter} — Samer dan Putri`;
     }
-    announcement.textContent = needGift ? 'Buka hadiahmu dulu, lalu kita lanjut.' : '';
+    announcement.textContent = needCake?'Padamkan lilinnya dan cicipi kuenya dulu, lalu kita buka hadiahmu.':needGift ? 'Buka hadiahmu dulu, lalu kita lanjut.' : '';
     updateControls();
   }
 
@@ -396,6 +411,7 @@
     const beat = positions[current];
     if(current===scenes.length-1&&beat===story[current].copy.length-1)return;
     if (!soundtrack?.playing && musicWanted) void beginMusic();
+    if(current===cakeIndex&&!cakeGame.completed){cakeGame.nudge();return;}
     if (beat < story[current].copy.length - 1) {
       const fromRecord=story[current].id==='finale'&&beat===2?record.getBoundingClientRect():null;
       setBeat(current,beat+1);
@@ -441,6 +457,7 @@
     giftBox.classList.remove('is-open');
     giftBox.setAttribute('aria-expanded','false');
     game.reset();
+    cakeGame.reset();
     motion.reset();
     setGiftCopy(story[giftIndex].copy[0]);
     document.querySelector('#gift-amount').hidden = true;
@@ -472,13 +489,13 @@
     giftBox.classList.add('is-open');
     giftBox.setAttribute('aria-expanded','true');
     setGiftCopy('Terbuka! Ini hadiahmu, Putri ♡');
-    lockMotion(3400);
+    lockMotion(3200);
     if(soundtrack?.playing) soundtrack.accent(true);
     giftTimer=setTimeout(()=>{
       document.querySelector('#gift-amount').hidden=false;
       const counter=document.querySelector('#amount-counter');
       const start=performance.now();
-      const duration=reducedMotion.matches?0:2100;
+      const duration=reducedMotion.matches?0:1850;
       const format=new Intl.NumberFormat('id-ID');
       function tick(now) {
         const p=duration?Math.min(1,(now-start)/duration):1;
@@ -487,7 +504,7 @@
         else {giftState='opened';game.opened();releaseMotion();setGiftCopy('Pilih sesuatu yang membuatmu tersenyum. Ini untukmu, dengan cinta.');announcement.textContent='Hadiahmu: 250.000 rupiah.';if(document.activeElement?.closest('[data-gift-interaction]'))stage.focus({preventScroll:true});celebrate(40);}
       }
       giftFrame=requestAnimationFrame(tick);
-    },reducedMotion.matches?0:550);
+    },reducedMotion.matches?0:1150);
   }
 
   function updateSound() {

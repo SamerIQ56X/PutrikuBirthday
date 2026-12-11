@@ -128,6 +128,16 @@
           if(beat===1){move('.birthday-photo',[{translate:'0 34px',rotate:'-6deg',opacity:.3},{translate:'0 0',rotate:'0deg',opacity:1}],1200);this.actor(scene,'cake',{x:.1,y:.55,duration:1800});}
           if(beat===2){move('.birthday-photo .portrait-heart',[{translate:'-50% -55px',scale:2,opacity:0},{translate:'-50% 0',scale:1,opacity:1}],1300);move('.birthday-spark',[{rotate:'-90deg',scale:.3},{rotate:'0deg',scale:1}],1400);}
           break;
+        case 'cake':
+          move('.cake-plate',[{scale:'.55 1',opacity:0},{scale:'1 1',opacity:1}],850);
+          move('.cake-body',[{translate:'0 35px',opacity:0},{translate:'0 0',opacity:1}],1000,80);
+          move('.cake-top',[{translate:'0 35px',opacity:0},{translate:'0 0',opacity:1}],1000,80);
+          scene.querySelectorAll('.cake-candle').forEach((candle,i)=>this.animate(candle,[{translate:'0 20px',opacity:0},{translate:'0 0',opacity:1}],700,300+i*130));
+          move('.cake-age',[{clipPath:'inset(100% 0 0 0)',opacity:0},{clipPath:'inset(0)',opacity:1}],850,250);
+          break;
+        case 'gift':
+          if(intro)move('.gift-box',[{scale:.8,translate:'0 35px',opacity:0},{scale:1,translate:'0 0',opacity:1}],1050);
+          break;
         case 'letter':
           if(beat===0){move('.envelope-back',[{clipPath:'inset(0 50% 0 50%)',opacity:0},{clipPath:'inset(0)',opacity:1}],750);move('.envelope-front',[{clipPath:'inset(0 50% 0 50%)',opacity:0},{clipPath:'inset(0)',opacity:1}],850);move('.envelope-seal',[{scale:1.7,opacity:0},{scale:.9,opacity:1,offset:.7},{scale:1,opacity:1}],650,420);}
           if(beat===1)move('.promise-signature',[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],850,500);
